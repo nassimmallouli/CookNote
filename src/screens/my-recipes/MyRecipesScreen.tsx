@@ -15,6 +15,8 @@ import { AppButton } from '@/components/atoms/AppButton';
 import { AppText } from '@/components/atoms/AppText';
 import { RecipeCard } from '@/components/molecules/RecipeCard';
 
+import { deleteStoredPhoto } from '@/services/photoStorage';
+
 import { useAuthStore } from '@/store/authStore';
 import { useFavoriteStore } from '@/store/favoriteStore';
 import { useRecipeStore } from '@/store/recipeStore';
@@ -145,12 +147,13 @@ export function MyRecipesScreen() {
               return;
             }
 
-            if (
-                favoriteIds.includes(recipe.id)
-            ) {
-                toggleFavorite(userId, recipe.id);
+            if (favoriteIds.includes(recipe.id)) {
+              toggleFavorite(userId, recipe.id);
             }
-            // Remove the favorite only if it was present.
+
+            deleteStoredPhoto(recipe.image).catch(
+              () => undefined,
+            );
           },
         },
       ],
