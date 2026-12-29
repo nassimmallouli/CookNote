@@ -12,6 +12,7 @@ import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { AppButton } from '@/components/atoms/AppButton';
 import { AppInput } from '@/components/atoms/AppInput';
 import { AppText } from '@/components/atoms/AppText';
+import { PhotoPicker } from '@/components/molecules/PhotoPicker';
 import { useAuthStore } from '@/store/authStore';
 import { useUserRecipeStore } from '@/store/userRecipeStore';
 import { useTheme } from '@/theme/useTheme';
@@ -69,7 +70,6 @@ export function RecipeFormScreen({
   );
 
   const userId = currentUser?.id ?? '';
-
   const recipeId = route.params?.recipeId;
 
   const existingRecipe = useUserRecipeStore(
@@ -105,6 +105,7 @@ export function RecipeFormScreen({
   >([{ ...EMPTY_INGREDIENT }]);
 
   const [stepsText, setStepsText] = useState('');
+  const [image, setImage] = useState<string | undefined>();
 
   const [validationError, setValidationError] =
     useState<string | null>(null);
@@ -123,6 +124,7 @@ export function RecipeFormScreen({
     setPrepTime(String(existingRecipe.prepTimeMinutes));
     setCookTime(String(existingRecipe.cookTimeMinutes));
     setServings(String(existingRecipe.servings));
+    setImage(existingRecipe.image);
 
     setIngredients(
       existingRecipe.ingredients.map((ingredient) => ({
@@ -213,9 +215,7 @@ export function RecipeFormScreen({
     );
 
     if (validIngredientDrafts.length === 0) {
-      setValidationError(
-        'Add at least one ingredient.',
-      );
+      setValidationError('Add at least one ingredient.');
       return;
     }
 
@@ -266,6 +266,7 @@ export function RecipeFormScreen({
       servings: parsedServings,
       ingredients: parsedIngredients,
       steps: parsedSteps,
+      image,
     };
 
     try {
@@ -359,6 +360,11 @@ export function RecipeFormScreen({
         maxLength={500}
       />
 
+      <PhotoPicker
+        value={image}
+        onChange={setImage}
+      />
+
       <AppText weight="semibold">Category</AppText>
 
       <View style={styles.options}>
@@ -408,7 +414,7 @@ export function RecipeFormScreen({
       />
 
       <AppInput
-        label="Servings (1–8)"
+        label="Servings (1-8)"
         value={servings}
         onChangeText={setServings}
         keyboardType="number-pad"

@@ -1,7 +1,9 @@
+
 import { useMemo } from 'react';
 import {
   Alert,
   FlatList,
+  Image,
   StyleSheet,
   View,
 } from 'react-native';
@@ -11,6 +13,7 @@ import { useNavigation } from '@react-navigation/native';
 
 import { AppButton } from '@/components/atoms/AppButton';
 import { AppText } from '@/components/atoms/AppText';
+import { deleteStoredPhoto } from '@/services/photoStorage';
 import { useAuthStore } from '@/store/authStore';
 import { useJournalStore } from '@/store/journalStore';
 import { useTheme } from '@/theme/useTheme';
@@ -62,6 +65,10 @@ export function JournalScreen() {
           style: 'destructive',
           onPress: () => {
             removeEntry(userId, entry.id);
+
+            if (entry.photoUri) {
+              deleteStoredPhoto(entry.photoUri).catch(() => undefined);
+            }
           },
         },
       ],
@@ -115,12 +122,11 @@ export function JournalScreen() {
       )}
 
       {item.photoUri ? (
-        <AppText
-          variant="caption"
-          color={theme.colors.textSecondary}
-        >
-          Photo attached
-        </AppText>
+        <Image
+          source={{ uri: item.photoUri }}
+          style={styles.entryPhoto}
+          resizeMode="cover"
+        />
       ) : null}
 
       <View style={styles.actions}>
@@ -236,6 +242,12 @@ const styles = StyleSheet.create({
   entryTitle: {
     flex: 1,
     gap: 4,
+  },
+  entryPhoto: {
+    width: '100%',
+    height: 210,
+    borderRadius: 12,
+    backgroundColor: '#EEEEEE',
   },
   actions: {
     flexDirection: 'row',

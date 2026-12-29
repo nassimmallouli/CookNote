@@ -13,6 +13,7 @@ import { randomUUID } from 'react-native-quick-crypto';
 import { AppButton } from '@/components/atoms/AppButton';
 import { AppInput } from '@/components/atoms/AppInput';
 import { AppText } from '@/components/atoms/AppText';
+import { PhotoPicker } from '@/components/molecules/PhotoPicker';
 
 import { useAuthStore } from '@/store/authStore';
 import { useJournalStore } from '@/store/journalStore';
@@ -142,6 +143,7 @@ export function JournalEntryFormScreen({
   const [date, setDate] = useState(getTodayDate());
   const [rating, setRating] = useState<1 | 2 | 3 | 4 | 5>(5);
   const [comment, setComment] = useState('');
+  const [photoUri, setPhotoUri] = useState<string | undefined>();
   const [validationError, setValidationError] =
     useState<string | null>(null);
 
@@ -160,6 +162,7 @@ export function JournalEntryFormScreen({
     setDate(existingEntry.date);
     setRating(existingEntry.rating);
     setComment(existingEntry.comment);
+    setPhotoUri(existingEntry.photoUri);
   }, [existingEntry]);
 
   const selectedRecipe = allRecipes.find(
@@ -191,9 +194,7 @@ export function JournalEntryFormScreen({
       date: date.trim(),
       rating,
       comment: comment.trim(),
-      ...(existingEntry?.photoUri
-        ? { photoUri: existingEntry.photoUri }
-        : {}),
+      ...(photoUri ? { photoUri } : {}),
     };
 
     try {
@@ -204,6 +205,7 @@ export function JournalEntryFormScreen({
           date: entry.date,
           rating: entry.rating,
           comment: entry.comment,
+          photoUri,
         });
       } else {
         addEntry(userId, entry);
@@ -378,6 +380,11 @@ export function JournalEntryFormScreen({
         numberOfLines={5}
         style={styles.commentInput}
         maxLength={1000}
+      />
+
+      <PhotoPicker
+        value={photoUri}
+        onChange={setPhotoUri}
       />
 
       {validationError ? (
