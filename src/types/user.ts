@@ -3,8 +3,16 @@ export interface User {
   id: string;
   name: string;
   email: string;
-  passwordHash: string;
   createdAt: string;
+}
+
+/**
+ * Private local account data.
+ * Never expose this object directly to UI components.
+ */
+export interface StoredAccount extends User {
+  passwordHash: string;
+  passwordSalt: string;
 }
 
 export interface SignUpInput {

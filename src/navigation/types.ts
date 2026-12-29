@@ -1,0 +1,24 @@
+
+import type { NavigatorScreenParams } from '@react-navigation/native';
+
+export type AuthStackParamList = {
+  Login: undefined;
+  Signup: undefined;
+};
+
+export type MainTabParamList = {
+  Discover: undefined;
+  MyRecipes: undefined;
+  Shopping: undefined;
+  Journal: undefined;
+  Profile: undefined;
+};
+
+export type RootStackParamList = {
+  Auth: NavigatorScreenParams<AuthStackParamList> | undefined;
+  Main: NavigatorScreenParams<MainTabParamList> | undefined;
+  RecipeDetails: {
+    recipeId: string;
+  };
+  QRScanner: undefined;
+};
