@@ -1,0 +1,442 @@
+
+[
+  {
+    "id": "r-001",
+    "title": "Pancakes",
+    "description": "Fluffy homemade pancakes for breakfast.",
+    "category": "breakfast",
+    "difficulty": "easy",
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 15,
+    "servings": 4,
+    "ingredients": [
+      {"id": "i-001", "name": "Flour", "quantity": 200, "unit": "g"},
+      {"id": "i-002", "name": "Milk", "quantity": 250, "unit": "ml"},
+      {"id": "i-003", "name": "Eggs", "quantity": 2, "unit": "pieces"},
+      {"id": "i-004", "name": "Sugar", "quantity": 30, "unit": "g"}
+    ],
+    "steps": [
+      "Mix flour, sugar, milk and eggs.",
+      "Heat a non-stick pan.",
+      "Pour a small amount of batter into the pan.",
+      "Cook both sides until golden."
+    ]
+  },
+  {
+    "id": "r-002",
+    "title": "Avocado Toast",
+    "description": "Simple avocado toast with lemon and olive oil.",
+    "category": "breakfast",
+    "difficulty": "easy",
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 3,
+    "servings": 2,
+    "ingredients": [
+      {"id": "i-005", "name": "Bread", "quantity": 2, "unit": "slices"},
+      {"id": "i-006", "name": "Avocado", "quantity": 1, "unit": "piece"},
+      {"id": "i-007", "name": "Lemon juice", "quantity": 10, "unit": "ml"},
+      {"id": "i-008", "name": "Olive oil", "quantity": 5, "unit": "ml"}
+    ],
+    "steps": [
+      "Toast the bread slices.",
+      "Mash the avocado with lemon juice.",
+      "Spread avocado over the bread.",
+      "Add olive oil and serve."
+    ]
+  },
+  {
+    "id": "r-003",
+    "title": "Omelette",
+    "description": "Classic omelette with cheese.",
+    "category": "breakfast",
+    "difficulty": "easy",
+    "prepTimeMinutes": 5,
+    "cookTimeMinutes": 7,
+    "servings": 1,
+    "ingredients": [
+      {"id": "i-009", "name": "Eggs", "quantity": 2, "unit": "pieces"},
+      {"id": "i-010", "name": "Cheese", "quantity": 30, "unit": "g"},
+      {"id": "i-011", "name": "Butter", "quantity": 10, "unit": "g"},
+      {"id": "i-012", "name": "Salt", "quantity": 2, "unit": "g"}
+    ],
+    "steps": [
+      "Beat the eggs with salt.",
+      "Melt butter in a pan.",
+      "Pour in the eggs and add cheese.",
+      "Fold the omelette and serve."
+    ]
+  },
+  {
+    "id": "r-004",
+    "title": "French Toast",
+    "description": "Sweet golden French toast.",
+    "category": "breakfast",
+    "difficulty": "easy",
+    "prepTimeMinutes": 5,
+    "cookTimeMinutes": 8,
+    "servings": 2,
+    "ingredients": [
+      {"id": "i-013", "name": "Bread", "quantity": 4, "unit": "slices"},
+      {"id": "i-014", "name": "Milk", "quantity": 100, "unit": "ml"},
+      {"id": "i-015", "name": "Eggs", "quantity": 2, "unit": "pieces"},
+      {"id": "i-016", "name": "Cinnamon", "quantity": 2, "unit": "g"}
+    ],
+    "steps": [
+      "Whisk eggs, milk and cinnamon.",
+      "Dip bread slices into the mixture.",
+      "Cook in a buttered pan until golden.",
+      "Serve warm."
+    ]
+  },
+  {
+    "id": "r-005",
+    "title": "Chicken Pasta",
+    "description": "Creamy pasta with chicken.",
+    "category": "lunch",
+    "difficulty": "medium",
+    "prepTimeMinutes": 15,
+    "cookTimeMinutes": 20,
+    "servings": 2,
+    "ingredients": [
+      {"id": "i-017", "name": "Pasta", "quantity": 200, "unit": "g"},
+      {"id": "i-018", "name": "Chicken breast", "quantity": 250, "unit": "g"},
+      {"id": "i-019", "name": "Cream", "quantity": 100, "unit": "ml"},
+      {"id": "i-020", "name": "Parmesan", "quantity": 30, "unit": "g"}
+    ],
+    "steps": [
+      "Cook pasta in salted boiling water.",
+      "Cut chicken into small pieces.",
+      "Cook chicken in a pan.",
+      "Add cream and parmesan, then mix with pasta."
+    ]
+  },
+  {
+    "id": "r-006",
+    "title": "Tunisian Ojja",
+    "description": "Traditional Tunisian eggs with tomato and peppers.",
+    "category": "lunch",
+    "difficulty": "medium",
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 20,
+    "servings": 2,
+    "ingredients": [
+      {"id": "i-021", "name": "Eggs", "quantity": 3, "unit": "pieces"},
+      {"id": "i-022", "name": "Tomatoes", "quantity": 300, "unit": "g"},
+      {"id": "i-023", "name": "Green pepper", "quantity": 1, "unit": "piece"},
+      {"id": "i-024", "name": "Harissa", "quantity": 15, "unit": "g"}
+    ],
+    "steps": [
+      "Chop tomatoes and green pepper.",
+      "Cook vegetables with olive oil and harissa.",
+      "Simmer until the sauce thickens.",
+      "Add eggs and cook until set."
+    ]
+  },
+  {
+    "id": "r-007",
+    "title": "Caesar Salad",
+    "description": "Fresh salad with chicken and Caesar dressing.",
+    "category": "lunch",
+    "difficulty": "easy",
+    "prepTimeMinutes": 15,
+    "cookTimeMinutes": 10,
+    "servings": 2,
+    "ingredients": [
+      {"id": "i-025", "name": "Lettuce", "quantity": 150, "unit": "g"},
+      {"id": "i-026", "name": "Chicken breast", "quantity": 200, "unit": "g"},
+      {"id": "i-027", "name": "Croutons", "quantity": 50, "unit": "g"},
+      {"id": "i-028", "name": "Caesar dressing", "quantity": 40, "unit": "ml"}
+    ],
+    "steps": [
+      "Wash and chop the lettuce.",
+      "Cook the chicken and slice it.",
+      "Combine lettuce, chicken and croutons.",
+      "Add dressing and serve."
+    ]
+  },
+  {
+    "id": "r-008",
+    "title": "Tuna Sandwich",
+    "description": "Quick tuna sandwich with fresh vegetables.",
+    "category": "lunch",
+    "difficulty": "easy",
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 0,
+    "servings": 2,
+    "ingredients": [
+      {"id": "i-029", "name": "Bread", "quantity": 4, "unit": "slices"},
+      {"id": "i-030", "name": "Tuna", "quantity": 120, "unit": "g"},
+      {"id": "i-031", "name": "Tomato", "quantity": 1, "unit": "piece"},
+      {"id": "i-032", "name": "Mayonnaise", "quantity": 20, "unit": "g"}
+    ],
+    "steps": [
+      "Drain the tuna.",
+      "Mix tuna with mayonnaise.",
+      "Slice the tomato.",
+      "Assemble the sandwiches."
+    ]
+  },
+  {
+    "id": "r-009",
+    "title": "Grilled Salmon",
+    "description": "Grilled salmon with lemon and herbs.",
+    "category": "dinner",
+    "difficulty": "medium",
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 15,
+    "servings": 2,
+    "ingredients": [
+      {"id": "i-033", "name": "Salmon", "quantity": 300, "unit": "g"},
+      {"id": "i-034", "name": "Lemon", "quantity": 1, "unit": "piece"},
+      {"id": "i-035", "name": "Olive oil", "quantity": 15, "unit": "ml"},
+      {"id": "i-036", "name": "Parsley", "quantity": 10, "unit": "g"}
+    ],
+    "steps": [
+      "Season salmon with salt and herbs.",
+      "Heat a grill pan with olive oil.",
+      "Grill salmon on both sides until cooked.",
+      "Serve with lemon juice."
+    ]
+  },
+  {
+    "id": "r-010",
+    "title": "Vegetable Couscous",
+    "description": "Traditional couscous with seasonal vegetables.",
+    "category": "dinner",
+    "difficulty": "hard",
+    "prepTimeMinutes": 20,
+    "cookTimeMinutes": 45,
+    "servings": 4,
+    "ingredients": [
+      {"id": "i-037", "name": "Couscous", "quantity": 300, "unit": "g"},
+      {"id": "i-038", "name": "Carrots", "quantity": 2, "unit": "pieces"},
+      {"id": "i-039", "name": "Potatoes", "quantity": 2, "unit": "pieces"},
+      {"id": "i-040", "name": "Chickpeas", "quantity": 100, "unit": "g"}
+    ],
+    "steps": [
+      "Prepare and wash the vegetables.",
+      "Cook vegetables and chickpeas in spiced broth.",
+      "Steam the couscous until tender.",
+      "Serve couscous with vegetables and broth."
+    ]
+  },
+  {
+    "id": "r-011",
+    "title": "Beef Stir Fry",
+    "description": "Quick beef stir fry with vegetables.",
+    "category": "dinner",
+    "difficulty": "medium",
+    "prepTimeMinutes": 15,
+    "cookTimeMinutes": 12,
+    "servings": 2,
+    "ingredients": [
+      {"id": "i-041", "name": "Beef", "quantity": 250, "unit": "g"},
+      {"id": "i-042", "name": "Bell pepper", "quantity": 1, "unit": "piece"},
+      {"id": "i-043", "name": "Soy sauce", "quantity": 20, "unit": "ml"},
+      {"id": "i-044", "name": "Onion", "quantity": 1, "unit": "piece"}
+    ],
+    "steps": [
+      "Slice beef and vegetables.",
+      "Heat oil in a wok.",
+      "Stir fry beef until browned.",
+      "Add vegetables and soy sauce, then cook until tender."
+    ]
+  },
+  {
+    "id": "r-012",
+    "title": "Margherita Pizza",
+    "description": "Classic pizza with tomato, mozzarella and basil.",
+    "category": "dinner",
+    "difficulty": "medium",
+    "prepTimeMinutes": 20,
+    "cookTimeMinutes": 15,
+    "servings": 2,
+    "ingredients": [
+      {"id": "i-045", "name": "Pizza dough", "quantity": 250, "unit": "g"},
+      {"id": "i-046", "name": "Tomato sauce", "quantity": 100, "unit": "g"},
+      {"id": "i-047", "name": "Mozzarella", "quantity": 125, "unit": "g"},
+      {"id": "i-048", "name": "Basil", "quantity": 5, "unit": "g"}
+    ],
+    "steps": [
+      "Preheat the oven.",
+      "Roll out the pizza dough.",
+      "Spread tomato sauce and add mozzarella.",
+      "Bake and finish with fresh basil."
+    ]
+  },
+  {
+    "id": "r-013",
+    "title": "Chocolate Brownies",
+    "description": "Rich and fudgy chocolate brownies.",
+    "category": "dessert",
+    "difficulty": "medium",
+    "prepTimeMinutes": 15,
+    "cookTimeMinutes": 25,
+    "servings": 8,
+    "ingredients": [
+      {"id": "i-049", "name": "Dark chocolate", "quantity": 150, "unit": "g"},
+      {"id": "i-050", "name": "Butter", "quantity": 100, "unit": "g"},
+      {"id": "i-051", "name": "Sugar", "quantity": 120, "unit": "g"},
+      {"id": "i-052", "name": "Flour", "quantity": 80, "unit": "g"}
+    ],
+    "steps": [
+      "Melt chocolate and butter together.",
+      "Mix in sugar and eggs.",
+      "Fold in the flour.",
+      "Bake until the center is slightly fudgy."
+    ]
+  },
+  {
+    "id": "r-014",
+    "title": "Fruit Salad",
+    "description": "Refreshing mixed fruit salad.",
+    "category": "dessert",
+    "difficulty": "easy",
+    "prepTimeMinutes": 15,
+    "cookTimeMinutes": 0,
+    "servings": 3,
+    "ingredients": [
+      {"id": "i-053", "name": "Apple", "quantity": 1, "unit": "piece"},
+      {"id": "i-054", "name": "Banana", "quantity": 2, "unit": "pieces"},
+      {"id": "i-055", "name": "Orange", "quantity": 1, "unit": "piece"},
+      {"id": "i-056", "name": "Strawberries", "quantity": 100, "unit": "g"}
+    ],
+    "steps": [
+      "Wash all fruits.",
+      "Peel and cut fruits into small pieces.",
+      "Combine everything in a bowl.",
+      "Chill before serving."
+    ]
+  },
+  {
+    "id": "r-015",
+    "title": "Vanilla Cupcakes",
+    "description": "Soft vanilla cupcakes with a simple topping.",
+    "category": "dessert",
+    "difficulty": "medium",
+    "prepTimeMinutes": 15,
+    "cookTimeMinutes": 20,
+    "servings": 6,
+    "ingredients": [
+      {"id": "i-057", "name": "Flour", "quantity": 150, "unit": "g"},
+      {"id": "i-058", "name": "Sugar", "quantity": 100, "unit": "g"},
+      {"id": "i-059", "name": "Butter", "quantity": 80, "unit": "g"},
+      {"id": "i-060", "name": "Eggs", "quantity": 2, "unit": "pieces"}
+    ],
+    "steps": [
+      "Preheat the oven.",
+      "Cream butter and sugar.",
+      "Add eggs and flour.",
+      "Divide batter into cupcake cases and bake."
+    ]
+  },
+  {
+    "id": "r-016",
+    "title": "Rice Pudding",
+    "description": "Creamy rice pudding with cinnamon.",
+    "category": "dessert",
+    "difficulty": "easy",
+    "prepTimeMinutes": 5,
+    "cookTimeMinutes": 30,
+    "servings": 4,
+    "ingredients": [
+      {"id": "i-061", "name": "Rice", "quantity": 100, "unit": "g"},
+      {"id": "i-062", "name": "Milk", "quantity": 700, "unit": "ml"},
+      {"id": "i-063", "name": "Sugar", "quantity": 60, "unit": "g"},
+      {"id": "i-064", "name": "Cinnamon", "quantity": 2, "unit": "g"}
+    ],
+    "steps": [
+      "Rinse the rice.",
+      "Simmer rice with milk over low heat.",
+      "Add sugar and stir until creamy.",
+      "Serve with cinnamon."
+    ]
+  },
+  {
+    "id": "r-017",
+    "title": "Hummus",
+    "description": "Creamy chickpea dip with tahini.",
+    "category": "snack",
+    "difficulty": "easy",
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 0,
+    "servings": 4,
+    "ingredients": [
+      {"id": "i-065", "name": "Chickpeas", "quantity": 250, "unit": "g"},
+      {"id": "i-066", "name": "Tahini", "quantity": 40, "unit": "g"},
+      {"id": "i-067", "name": "Lemon juice", "quantity": 20, "unit": "ml"},
+      {"id": "i-068", "name": "Olive oil", "quantity": 15, "unit": "ml"}
+    ],
+    "steps": [
+      "Drain the chickpeas.",
+      "Blend chickpeas with tahini and lemon juice.",
+      "Add olive oil and blend until smooth.",
+      "Serve with bread or vegetables."
+    ]
+  },
+  {
+    "id": "r-018",
+    "title": "Bruschetta",
+    "description": "Toasted bread with tomato and basil.",
+    "category": "snack",
+    "difficulty": "easy",
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 5,
+    "servings": 4,
+    "ingredients": [
+      {"id": "i-069", "name": "Baguette", "quantity": 1, "unit": "piece"},
+      {"id": "i-070", "name": "Tomatoes", "quantity": 200, "unit": "g"},
+      {"id": "i-071", "name": "Basil", "quantity": 5, "unit": "g"},
+      {"id": "i-072", "name": "Olive oil", "quantity": 15, "unit": "ml"}
+    ],
+    "steps": [
+      "Slice the baguette.",
+      "Toast the bread slices.",
+      "Chop tomatoes and basil.",
+      "Top bread with tomatoes, basil and olive oil."
+    ]
+  },
+  {
+    "id": "r-019",
+    "title": "Energy Balls",
+    "description": "No-bake oat and peanut butter snack.",
+    "category": "snack",
+    "difficulty": "easy",
+    "prepTimeMinutes": 15,
+    "cookTimeMinutes": 0,
+    "servings": 10,
+    "ingredients": [
+      {"id": "i-073", "name": "Oats", "quantity": 100, "unit": "g"},
+      {"id": "i-074", "name": "Peanut butter", "quantity": 60, "unit": "g"},
+      {"id": "i-075", "name": "Honey", "quantity": 30, "unit": "ml"},
+      {"id": "i-076", "name": "Dark chocolate chips", "quantity": 20, "unit": "g"}
+    ],
+    "steps": [
+      "Mix oats, peanut butter and honey.",
+      "Add chocolate chips.",
+      "Shape the mixture into small balls.",
+      "Refrigerate until firm."
+    ]
+  },
+  {
+    "id": "r-020",
+    "title": "Homemade Popcorn",
+    "description": "Quick crunchy popcorn for movie time.",
+    "category": "snack",
+    "difficulty": "easy",
+    "prepTimeMinutes": 2,
+    "cookTimeMinutes": 5,
+    "servings": 2,
+    "ingredients": [
+      {"id": "i-077", "name": "Popcorn kernels", "quantity": 60, "unit": "g"},
+      {"id": "i-078", "name": "Olive oil", "quantity": 10, "unit": "ml"},
+      {"id": "i-079", "name": "Salt", "quantity": 2, "unit": "g"}
+    ],
+    "steps": [
+      "Heat olive oil in a covered pot.",
+      "Add popcorn kernels.",
+      "Shake the pot until popping slows down.",
+      "Season with salt and serve."
+    ]
+  }
+]
