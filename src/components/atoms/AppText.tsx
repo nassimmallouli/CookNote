@@ -7,22 +7,14 @@ import {
 
 import { useTheme } from '@/theme/useTheme';
 
-type TextVariant =
-  | 'title'
-  | 'subtitle'
-  | 'body'
-  | 'caption';
-
-type TextWeight =
-  | 'regular'
-  | 'medium'
-  | 'semibold'
-  | 'bold';
+type TextVariant = 'title' | 'subtitle' | 'body' | 'caption';
+type TextWeight = 'regular' | 'medium' | 'semibold' | 'bold';
 
 interface AppTextProps extends TextProps {
   variant?: TextVariant;
   weight?: TextWeight;
   color?: string;
+  textAlign?: TextStyle['textAlign'];
   children: React.ReactNode;
 }
 
@@ -30,6 +22,7 @@ export function AppText({
   variant = 'body',
   weight = 'regular',
   color,
+  textAlign,
   style,
   children,
   ...rest
@@ -58,17 +51,11 @@ export function AppText({
   const textStyle: TextStyle = {
     color: color ?? theme.colors.text,
     fontWeight: theme.typography.fontWeights[weight],
+    textAlign,
   };
 
   return (
-    <Text
-      {...rest}
-      style={[
-        variantStyles[variant],
-        textStyle,
-        style,
-      ]}
-    >
+    <Text {...rest} style={[variantStyles[variant], textStyle, style]}>
       {children}
     </Text>
   );
