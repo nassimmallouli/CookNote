@@ -1,9 +1,9 @@
-
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 
-import { useAuthStore } from '@/store/authStore';
-import { RecipeDetailsScreen } from '../screens/recipes/RecipeDetailsScreen';
+import { JournalEntryFormScreen } from '@/screens/journal/JournalEntryFormScreen';
 import { RecipeFormScreen } from '@/screens/my-recipes/RecipeFormScreen';
+import { RecipeDetailsScreen } from '@/screens/recipes/RecipeDetailsScreen';
+import { useAuthStore } from '@/store/authStore';
 
 import { AuthNavigator } from './AuthNavigator';
 import { MainTabNavigator } from './MainTabNavigator';
@@ -51,6 +51,15 @@ export function RootNavigator() {
             options={{
               headerShown: true,
               title: 'Recipe Form',
+            }}
+          />
+
+          <Stack.Screen
+            name="JournalEntryForm"
+            component={JournalEntryFormScreen}
+            options={{
+              headerShown: true,
+              title: 'Journal Entry',
             }}
           />
 
