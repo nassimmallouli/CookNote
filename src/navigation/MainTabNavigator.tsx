@@ -1,13 +1,12 @@
-
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 
 import { DiscoverScreen } from '@/screens/discover/DiscoverScreen';
+import { JournalScreen } from '@/screens/journal/JournalScreen';
 import { MyRecipesScreen } from '@/screens/my-recipes/MyRecipesScreen';
 import { ShoppingScreen } from '@/screens/shopping/ShoppingScreen';
 import { useTheme } from '@/theme/useTheme';
 
 import {
-  JournalScreen,
   ProfileScreen,
 } from './PlaceholderScreens';
 
@@ -71,7 +70,7 @@ export function MainTabNavigator() {
         name="Journal"
         component={JournalScreen}
         options={{
-          title: 'Journal',
+          title: 'Cooking Journal',
           tabBarLabel: 'Journal',
         }}
       />
