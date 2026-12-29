@@ -1,3 +1,4 @@
+
 import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
 
@@ -32,50 +33,75 @@ export const useShoppingStore = create<ShoppingState>()(
       itemsByUser: {},
 
       addRecipeIngredients: (userId, recipe, servings) => {
-        const safeServings = Math.max(
-          1,
-          Math.min(8, servings),
-        );
+        if (!userId) {
+          return;
+        }
 
+        const safeServings = Math.max(1, Math.min(8, servings));
         const multiplier = safeServings / recipe.servings;
 
-        const newItems: ShoppingItem[] =
-          recipe.ingredients.map((ingredient) => ({
-            id: createShoppingItemId(),
-            recipeId: recipe.id,
-            recipeTitle: recipe.title,
-            ingredientId: ingredient.id,
-            name: ingredient.name,
-            quantity:
-              Math.round(
-                ingredient.quantity * multiplier * 100,
-              ) / 100,
-            unit: ingredient.unit,
-            checked: false,
-            createdAt: new Date().toISOString(),
-          }));
+        set((state) => {
+          const currentItems = state.itemsByUser[userId] ?? [];
+          const updatedItems = [...currentItems];
 
-        set((state) => ({
-          itemsByUser: {
-            ...state.itemsByUser,
-            [userId]: [
-              ...(state.itemsByUser[userId] ?? []),
-              ...newItems,
-            ],
-          },
-        }));
+          for (const ingredient of recipe.ingredients) {
+            const quantity =
+              Math.round(ingredient.quantity * multiplier * 100) / 100;
+
+            const existingIndex = updatedItems.findIndex(
+              (item) =>
+                item.recipeId === recipe.id &&
+                item.ingredientId === ingredient.id,
+            );
+
+            if (existingIndex !== -1) {
+              const existingItem = updatedItems[existingIndex];
+
+              if (existingItem) {
+                updatedItems[existingIndex] = {
+                  ...existingItem,
+                  quantity:
+                    Math.round(
+                      (existingItem.quantity + quantity) * 100,
+                    ) / 100,
+                  checked: false,
+                };
+              }
+            } else {
+              const newItem: ShoppingItem = {
+                id: createShoppingItemId(),
+                recipeId: recipe.id,
+                recipeTitle: recipe.title,
+                ingredientId: ingredient.id,
+                name: ingredient.name,
+                quantity,
+                unit: ingredient.unit,
+                checked: false,
+                createdAt: new Date().toISOString(),
+              };
+
+              updatedItems.push(newItem);
+            }
+          }
+
+          return {
+            itemsByUser: {
+              ...state.itemsByUser,
+              [userId]: updatedItems,
+            },
+          };
+        });
       },
 
       toggleItem: (userId, itemId) => {
         set((state) => ({
           itemsByUser: {
             ...state.itemsByUser,
-            [userId]: (
-              state.itemsByUser[userId] ?? []
-            ).map((item) =>
-              item.id === itemId
-                ? { ...item, checked: !item.checked }
-                : item,
+            [userId]: (state.itemsByUser[userId] ?? []).map(
+              (item) =>
+                item.id === itemId
+                  ? { ...item, checked: !item.checked }
+                  : item,
             ),
           },
         }));
@@ -85,9 +111,9 @@ export const useShoppingStore = create<ShoppingState>()(
         set((state) => ({
           itemsByUser: {
             ...state.itemsByUser,
-            [userId]: (
-              state.itemsByUser[userId] ?? []
-            ).filter((item) => item.id !== itemId),
+            [userId]: (state.itemsByUser[userId] ?? []).filter(
+              (item) => item.id !== itemId,
+            ),
           },
         }));
       },
@@ -96,9 +122,9 @@ export const useShoppingStore = create<ShoppingState>()(
         set((state) => ({
           itemsByUser: {
             ...state.itemsByUser,
-            [userId]: (
-              state.itemsByUser[userId] ?? []
-            ).filter((item) => !item.checked),
+            [userId]: (state.itemsByUser[userId] ?? []).filter(
+              (item) => !item.checked,
+            ),
           },
         }));
       },

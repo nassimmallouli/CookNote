@@ -3,12 +3,12 @@ import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 
 import { DiscoverScreen } from '@/screens/discover/DiscoverScreen';
 import { MyRecipesScreen } from '@/screens/my-recipes/MyRecipesScreen';
+import { ShoppingScreen } from '@/screens/shopping/ShoppingScreen';
 import { useTheme } from '@/theme/useTheme';
 
 import {
   JournalScreen,
   ProfileScreen,
-  ShoppingScreen,
 } from './PlaceholderScreens';
 
 import type { MainTabParamList } from './types';
