@@ -1,17 +1,17 @@
 import {
   StatusBar,
   StyleSheet,
-  Text,
   View,
 } from 'react-native';
 
-import {
-  SafeAreaProvider,
-  useSafeAreaInsets,
-} from 'react-native-safe-area-context';
+import { NavigationContainer } from '@react-navigation/native';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
 
-import { ThemeProvider } from './src/theme/ThemeProvider';
-import { useTheme } from './src/theme/useTheme';
+import { RootNavigator } from '@/navigation';
+import { useAuthStore } from '@/store/authStore';
+import { useSettingsStore } from '@/store/settingsStore';
+import { ThemeProvider } from '@/theme/ThemeProvider';
+import { useTheme } from '@/theme/useTheme';
 
 function App() {
   return (
@@ -24,8 +24,36 @@ function App() {
 }
 
 function AppContent() {
+  const authHasHydrated = useAuthStore(
+    (state) => state.hasHydrated,
+  );
+
+  const settingsHasHydrated = useSettingsStore(
+    (state) => state.hasHydrated,
+  );
+
   const { theme, mode } = useTheme();
-  const safeAreaInsets = useSafeAreaInsets();
+
+  if (!authHasHydrated || !settingsHasHydrated) {
+    return (
+      <View
+        style={[
+          styles.container,
+          {
+            backgroundColor: theme.colors.background,
+          },
+        ]}
+      >
+        <StatusBar
+          barStyle={
+            mode === 'dark'
+              ? 'light-content'
+              : 'dark-content'
+          }
+        />
+      </View>
+    );
+  }
 
   return (
     <View
@@ -33,32 +61,20 @@ function AppContent() {
         styles.container,
         {
           backgroundColor: theme.colors.background,
-          paddingTop: safeAreaInsets.top,
-          paddingBottom: safeAreaInsets.bottom,
         },
       ]}
     >
       <StatusBar
-        barStyle={mode === 'dark' ? 'light-content' : 'dark-content'}
+        barStyle={
+          mode === 'dark'
+            ? 'light-content'
+            : 'dark-content'
+        }
       />
 
-      <Text
-        style={[
-          styles.title,
-          { color: theme.colors.text },
-        ]}
-      >
-        CookNote
-      </Text>
-
-      <Text
-        style={[
-          styles.subtitle,
-          { color: theme.colors.textSecondary },
-        ]}
-      >
-        Your recipes, your kitchen, your story.
-      </Text>
+      <NavigationContainer>
+        <RootNavigator />
+      </NavigationContainer>
     </View>
   );
 }
@@ -66,16 +82,6 @@ function AppContent() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  title: {
-    fontSize: 32,
-    fontWeight: '700',
-  },
-  subtitle: {
-    marginTop: 8,
-    fontSize: 16,
   },
 });
 

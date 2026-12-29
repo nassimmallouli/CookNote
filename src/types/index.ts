@@ -1,4 +1,3 @@
-
 export type {
   Category,
   Difficulty,
@@ -9,6 +8,7 @@ export type {
 
 export type {
   User,
+  StoredAccount,
   SignUpInput,
   LoginInput,
 } from './user';
