@@ -32,6 +32,8 @@ interface UserRecipeState {
     userId: string,
     recipeId: string,
   ) => Recipe | undefined;
+
+  clearUserRecipes: (userId: string) => void;
 }
 
 function createRecipeId(): string {
@@ -137,6 +139,20 @@ export const useUserRecipeStore =
           (get().recipesByUser[userId] ?? []).find(
             (recipe) => recipe.id === recipeId,
           ),
+
+        clearUserRecipes: (userId) => {
+          set((state) => {
+            const updatedRecipes = {
+              ...state.recipesByUser,
+            };
+
+            delete updatedRecipes[userId];
+
+            return {
+              recipesByUser: updatedRecipes,
+            };
+          });
+        },
       }),
       {
         name: 'cooknote-user-recipes',

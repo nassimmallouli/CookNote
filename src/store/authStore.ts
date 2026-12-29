@@ -1,3 +1,4 @@
+
 import { create } from 'zustand';
 import {
   createJSONStorage,
@@ -32,6 +33,7 @@ interface AuthState {
   signUp: (input: SignUpInput) => Promise<boolean>;
   login: (input: LoginInput) => Promise<boolean>;
   logout: () => void;
+  deleteAccount: (userId: string) => void;
   clearError: () => void;
 }
 
@@ -222,6 +224,20 @@ export const useAuthStore = create<AuthState>()(
           status: 'idle',
           error: null,
         });
+      },
+
+      deleteAccount: (userId) => {
+        set((state) => ({
+          accounts: state.accounts.filter(
+            (account) => account.id !== userId,
+          ),
+          currentUser:
+            state.currentUser?.id === userId
+              ? null
+              : state.currentUser,
+          status: 'idle',
+          error: null,
+        }));
       },
 
       clearError: () => {

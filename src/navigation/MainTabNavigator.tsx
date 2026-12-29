@@ -1,14 +1,13 @@
+
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 
 import { DiscoverScreen } from '@/screens/discover/DiscoverScreen';
 import { JournalScreen } from '@/screens/journal/JournalScreen';
 import { MyRecipesScreen } from '@/screens/my-recipes/MyRecipesScreen';
+import { ProfileScreen } from '@/screens/profile/ProfileScreen';
 import { ShoppingScreen } from '@/screens/shopping/ShoppingScreen';
-import { useTheme } from '@/theme/useTheme';
 
-import {
-  ProfileScreen,
-} from './PlaceholderScreens';
+import { useTheme } from '@/theme/useTheme';
 
 import type { MainTabParamList } from './types';
 
