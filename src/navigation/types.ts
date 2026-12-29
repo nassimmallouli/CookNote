@@ -20,5 +20,8 @@ export type RootStackParamList = {
   RecipeDetails: {
     recipeId: string;
   };
+  RecipeForm: {
+    recipeId?: string;
+  } | undefined;
   QRScanner: undefined;
 };
