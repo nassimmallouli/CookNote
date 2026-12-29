@@ -2,11 +2,11 @@
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 
 import { DiscoverScreen } from '@/screens/discover/DiscoverScreen';
+import { MyRecipesScreen } from '@/screens/my-recipes/MyRecipesScreen';
 import { useTheme } from '@/theme/useTheme';
 
 import {
   JournalScreen,
-  MyRecipesScreen,
   ProfileScreen,
   ShoppingScreen,
 } from './PlaceholderScreens';
