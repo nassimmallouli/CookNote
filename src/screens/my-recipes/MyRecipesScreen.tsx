@@ -1,12 +1,5 @@
 
-import { useEffect, useMemo, useState } from 'react';
-import {
-  Alert,
-  FlatList,
-  Pressable,
-  StyleSheet,
-  View,
-} from 'react-native';
+import { Alert, FlatList, StyleSheet, View } from 'react-native';
 
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { useNavigation } from '@react-navigation/native';
@@ -19,61 +12,26 @@ import { deleteStoredPhoto } from '@/services/photoStorage';
 
 import { useAuthStore } from '@/store/authStore';
 import { useFavoriteStore } from '@/store/favoriteStore';
-import { useRecipeStore } from '@/store/recipeStore';
 import { useUserRecipeStore } from '@/store/userRecipeStore';
 
 import { useTheme } from '@/theme/useTheme';
 
-import type { Recipe } from '@/types';
 import type { RootStackParamList } from '@/navigation/types';
+import type { Recipe } from '@/types';
 
-type Tab = 'favorites' | 'created';
-
-type Navigation = NativeStackNavigationProp<
-  RootStackParamList
->;
+type Navigation = NativeStackNavigationProp<RootStackParamList>;
 
 const EMPTY_RECIPES: Recipe[] = [];
-const EMPTY_FAVORITES: string[] = [];
 
 export function MyRecipesScreen() {
   const { theme } = useTheme();
-
   const navigation = useNavigation<Navigation>();
-
-  const [activeTab, setActiveTab] =
-    useState<Tab>('favorites');
 
   const currentUser = useAuthStore(
     (state) => state.currentUser,
   );
 
   const userId = currentUser?.id ?? '';
-
-  const recipes = useRecipeStore(
-    (state) => state.recipes,
-  );
-
-  const recipesStatus = useRecipeStore(
-    (state) => state.recipesStatus,
-  );
-
-  const recipesError = useRecipeStore(
-    (state) => state.recipesError,
-  );
-
-  const loadRecipes = useRecipeStore(
-    (state) => state.loadRecipes,
-  );
-
-  const favoriteIds = useFavoriteStore(
-    (state) =>
-      state.favoritesByUser[userId] ?? EMPTY_FAVORITES,
-  );
-
-  const toggleFavorite = useFavoriteStore(
-    (state) => state.toggleFavorite,
-  );
 
   const userRecipes = useUserRecipeStore(
     (state) =>
@@ -84,42 +42,14 @@ export function MyRecipesScreen() {
     (state) => state.deleteRecipe,
   );
 
-  useEffect(() => {
-    if (recipes.length === 0) {
-      loadRecipes().catch(() => undefined);
-    }
-  }, [loadRecipes, recipes.length]);
-
-  const allRecipes = useMemo(
-    () => [...recipes, ...userRecipes],
-    [recipes, userRecipes],
+  const favoriteIds = useFavoriteStore(
+    (state) =>
+      state.favoritesByUser[userId] ?? [],
   );
 
-  const favoriteRecipes = useMemo(
-    () =>
-      allRecipes.filter((recipe) =>
-        favoriteIds.includes(recipe.id),
-      ),
-    [allRecipes, favoriteIds],
+  const toggleFavorite = useFavoriteStore(
+    (state) => state.toggleFavorite,
   );
-
-  const displayedRecipes =
-    activeTab === 'favorites'
-      ? favoriteRecipes
-      : userRecipes;
-
-  const openRecipe = (recipe: Recipe) => {
-    if (recipe.createdByUserId === userId) {
-      navigation.navigate('RecipeForm', {
-        recipeId: recipe.id,
-      });
-      return;
-    }
-
-    navigation.navigate('RecipeDetails', {
-      recipeId: recipe.id,
-    });
-  };
 
   const confirmDelete = (recipe: Recipe) => {
     Alert.alert(
@@ -174,49 +104,59 @@ export function MyRecipesScreen() {
     );
   };
 
-  const renderRecipe = ({ item }: { item: Recipe }) => {
-    const isCreatedByUser =
-      item.createdByUserId === userId;
+  const renderRecipe = ({ item }: { item: Recipe }) => (
+    <View style={styles.recipeContainer}>
+      <RecipeCard
+        recipe={item}
+        onPress={() =>
+          navigation.navigate('RecipeForm', {
+            recipeId: item.id,
+          })
+        }
+        isFavorite={favoriteIds.includes(item.id)}
+        onToggleFavorite={() =>
+          toggleFavorite(userId, item.id)
+        }
+      />
 
-    const isFavorite = favoriteIds.includes(item.id);
+      <View style={styles.actions}>
+        <View style={styles.actionButton}>
+          <AppButton
+            title="Edit"
+            variant="outline"
+            onPress={() =>
+              navigation.navigate('RecipeForm', {
+                recipeId: item.id,
+              })
+            }
+          />
+        </View>
 
+        <View style={styles.actionButton}>
+          <AppButton
+            title="Delete"
+            variant="outline"
+            onPress={() => confirmDelete(item)}
+          />
+        </View>
+      </View>
+    </View>
+  );
+
+  if (!currentUser) {
     return (
-      <View style={styles.recipeContainer}>
-        <RecipeCard
-          recipe={item}
-          onPress={() => openRecipe(item)}
-          isFavorite={isFavorite}
-          onToggleFavorite={() =>
-            toggleFavorite(userId, item.id)
-          }
-        />
-
-        {activeTab === 'created' && isCreatedByUser ? (
-          <View style={styles.actions}>
-            <View style={styles.actionButton}>
-              <AppButton
-                title="Edit"
-                variant="outline"
-                onPress={() =>
-                  navigation.navigate('RecipeForm', {
-                    recipeId: item.id,
-                  })
-                }
-              />
-            </View>
-
-            <View style={styles.actionButton}>
-              <AppButton
-                title="Delete"
-                variant="outline"
-                onPress={() => confirmDelete(item)}
-              />
-            </View>
-          </View>
-        ) : null}
+      <View
+        style={[
+          styles.centered,
+          { backgroundColor: theme.colors.background },
+        ]}
+      >
+        <AppText variant="title">
+          No user session
+        </AppText>
       </View>
     );
-  };
+  }
 
   return (
     <View
@@ -238,116 +178,35 @@ export function MyRecipesScreen() {
         />
       </View>
 
-      <View
-        style={[
-          styles.tabs,
-          { backgroundColor: theme.colors.surfaceSecondary },
-        ]}
-      >
-        <Pressable
-          accessibilityRole="tab"
-          accessibilityState={{
-            selected: activeTab === 'favorites',
-          }}
-          onPress={() => setActiveTab('favorites')}
-          style={[
-            styles.tab,
-            activeTab === 'favorites' && {
-              backgroundColor: theme.colors.primary,
-            },
-          ]}
-        >
-          <AppText
-            weight="semibold"
-            color={
-              activeTab === 'favorites'
-                ? theme.colors.onPrimary
-                : theme.colors.text
-            }
-          >
-            Favorites ({favoriteRecipes.length})
-          </AppText>
-        </Pressable>
+      <FlatList
+        data={userRecipes}
+        keyExtractor={(item) => item.id}
+        renderItem={renderRecipe}
+        contentContainerStyle={styles.list}
+        showsVerticalScrollIndicator={false}
+        ListEmptyComponent={
+          <View style={styles.empty}>
+            <AppText variant="subtitle">
+              You have not created any recipes yet.
+            </AppText>
 
-        <Pressable
-          accessibilityRole="tab"
-          accessibilityState={{
-            selected: activeTab === 'created',
-          }}
-          onPress={() => setActiveTab('created')}
-          style={[
-            styles.tab,
-            activeTab === 'created' && {
-              backgroundColor: theme.colors.primary,
-            },
-          ]}
-        >
-          <AppText
-            weight="semibold"
-            color={
-              activeTab === 'created'
-                ? theme.colors.onPrimary
-                : theme.colors.text
-            }
-          >
-            Created ({userRecipes.length})
-          </AppText>
-        </Pressable>
-      </View>
+            <AppText
+              color={theme.colors.textSecondary}
+              textAlign="center"
+            >
+              Create your first recipe and it will
+              appear here.
+            </AppText>
 
-      {activeTab === 'favorites' &&
-      recipesStatus === 'loading' &&
-      recipes.length === 0 ? (
-        <AppText textAlign="center">
-          Loading recipes...
-        </AppText>
-      ) : activeTab === 'favorites' &&
-        recipesStatus === 'error' &&
-        recipes.length === 0 ? (
-        <View style={styles.empty}>
-          <AppText color={theme.colors.danger}>
-            {recipesError ?? 'Unable to load recipes.'}
-          </AppText>
-
-          <AppButton
-            title="Retry"
-            onPress={() =>
-              loadRecipes().catch(() => undefined)
-            }
-          />
-        </View>
-      ) : (
-        <FlatList
-          data={displayedRecipes}
-          keyExtractor={(item) => item.id}
-          renderItem={renderRecipe}
-          contentContainerStyle={styles.list}
-          ListEmptyComponent={
-            <View style={styles.empty}>
-              <AppText
-                color={theme.colors.textSecondary}
-                textAlign="center"
-              >
-                {activeTab === 'favorites'
-                  ? 'You have no favorite recipes yet.'
-                  : 'You have not created any recipes yet.'}
-              </AppText>
-
-              {activeTab === 'created' ? (
-                <AppButton
-                  title="Create your first recipe"
-                  onPress={() =>
-                    navigation.navigate(
-                      'RecipeForm',
-                      undefined,
-                    )
-                  }
-                />
-              ) : null}
-            </View>
-          }
-        />
-      )}
+            <AppButton
+              title="Create your first recipe"
+              onPress={() =>
+                navigation.navigate('RecipeForm', undefined)
+              }
+            />
+          </View>
+        }
+      />
     </View>
   );
 }
@@ -361,21 +220,10 @@ const styles = StyleSheet.create({
   header: {
     gap: 12,
   },
-  tabs: {
-    flexDirection: 'row',
-    padding: 4,
-    borderRadius: 12,
-  },
-  tab: {
-    flex: 1,
-    alignItems: 'center',
-    justifyContent: 'center',
-    paddingVertical: 12,
-    borderRadius: 10,
-  },
   list: {
     gap: 14,
     paddingBottom: 30,
+    flexGrow: 1,
   },
   recipeContainer: {
     gap: 8,
@@ -386,6 +234,12 @@ const styles = StyleSheet.create({
   },
   actionButton: {
     flex: 1,
+  },
+  centered: {
+    flex: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+    padding: 24,
   },
   empty: {
     flex: 1,

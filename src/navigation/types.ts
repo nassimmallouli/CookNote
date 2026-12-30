@@ -1,3 +1,4 @@
+
 import type { NavigatorScreenParams } from '@react-navigation/native';
 
 export type AuthStackParamList = {
@@ -7,6 +8,7 @@ export type AuthStackParamList = {
 
 export type MainTabParamList = {
   Discover: undefined;
+  Favorites: undefined;
   MyRecipes: undefined;
   Shopping: undefined;
   Journal: undefined;
