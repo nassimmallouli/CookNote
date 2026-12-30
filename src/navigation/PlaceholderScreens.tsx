@@ -96,15 +96,6 @@ export function ProfileScreen() {
   );
 }
 
-export function QRScannerScreen() {
-  return (
-    <PlaceholderScreen
-      title="QR Scanner"
-      description="Scan a CookNote recipe QR code."
-    />
-  );
-}
-
 const styles = StyleSheet.create({
   container: {
     flex: 1,
