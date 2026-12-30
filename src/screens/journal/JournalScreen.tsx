@@ -41,16 +41,6 @@ export function JournalScreen() {
     (state) => state.removeEntry,
   );
 
-  const sortedEntries = useMemo(
-    () =>
-      [...entries].sort(
-        (first, second) =>
-          new Date(second.date).getTime() -
-          new Date(first.date).getTime(),
-      ),
-    [entries],
-  );
-
   const confirmDelete = (entry: JournalEntry) => {
     Alert.alert(
       'Delete journal entry',
@@ -64,16 +54,40 @@ export function JournalScreen() {
           text: 'Delete',
           style: 'destructive',
           onPress: () => {
-            removeEntry(userId, entry.id);
+            const handleDelete = async () => {
+              removeEntry(userId, entry.id);
 
-            if (entry.photoUri) {
-              deleteStoredPhoto(entry.photoUri).catch(() => undefined);
-            }
+              try {
+                await deleteStoredPhoto(entry.photoUri);
+              } catch {
+                Alert.alert(
+                  'Entry deleted',
+                  'The journal entry was deleted, but its stored photo could not be removed.',
+                );
+              }
+            };
+
+            handleDelete().catch(() => {
+              Alert.alert(
+                'Error',
+                'Unable to complete the deletion.',
+              );
+            });
           },
         },
       ],
     );
   };
+
+  const sortedEntries = useMemo(
+    () =>
+      [...entries].sort(
+        (first, second) =>
+          new Date(second.date).getTime() -
+          new Date(first.date).getTime(),
+      ),
+    [entries],
+  );
 
   const renderEntry = ({ item }: { item: JournalEntry }) => (
     <View
@@ -102,6 +116,7 @@ export function JournalScreen() {
         <AppText
           weight="bold"
           color={theme.colors.primary}
+          accessibilityLabel={`Rating: ${item.rating} out of 5 stars`}
         >
           {'★'.repeat(item.rating)}
           {'☆'.repeat(5 - item.rating)}
@@ -126,6 +141,7 @@ export function JournalScreen() {
           source={{ uri: item.photoUri }}
           style={styles.entryPhoto}
           resizeMode="cover"
+          accessibilityLabel={`Photo for ${item.recipeTitle}`}
         />
       ) : null}
 

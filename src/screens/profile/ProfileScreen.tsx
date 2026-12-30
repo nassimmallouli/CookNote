@@ -10,6 +10,8 @@ import {
 import { AppButton } from '@/components/atoms/AppButton';
 import { AppText } from '@/components/atoms/AppText';
 
+import { deleteStoredPhotos } from '@/services/photoStorage';
+
 import { useAuthStore } from '@/store/authStore';
 import { useFavoriteStore } from '@/store/favoriteStore';
 import { useJournalStore } from '@/store/journalStore';
@@ -101,6 +103,44 @@ export function ProfileScreen() {
     );
   };
 
+  const handleDeleteAccount = async () => {
+    if (!userId) {
+      return;
+    }
+
+    const journalPhotos = (
+      useJournalStore.getState().entriesByUser[userId] ?? []
+    ).map((entry) => entry.photoUri);
+
+    const recipePhotos = (
+      useUserRecipeStore.getState().recipesByUser[userId] ?? []
+    ).map((recipe) => recipe.image);
+
+    const photoUris = [...journalPhotos, ...recipePhotos];
+
+    clearFavorites(userId);
+    clearShoppingList(userId);
+    clearJournal(userId);
+    clearUserRecipes(userId);
+
+    let photoCleanupFailed = false;
+
+    try {
+      await deleteStoredPhotos(photoUris);
+    } catch {
+      photoCleanupFailed = true;
+    }
+
+    deleteAccount(userId);
+
+    if (photoCleanupFailed) {
+      Alert.alert(
+        'Account deleted',
+        'Your account and local data were deleted, but some stored photos could not be removed.',
+      );
+    }
+  };
+
   const confirmDeleteAccount = () => {
     if (!userId) {
       return;
@@ -118,11 +158,12 @@ export function ProfileScreen() {
           text: 'Delete account',
           style: 'destructive',
           onPress: () => {
-            clearFavorites(userId);
-            clearShoppingList(userId);
-            clearJournal(userId);
-            clearUserRecipes(userId);
-            deleteAccount(userId);
+            handleDeleteAccount().catch(() => {
+              Alert.alert(
+                'Error',
+                'Something went wrong while deleting your account.',
+              );
+            });
           },
         },
       ],

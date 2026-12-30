@@ -134,26 +134,40 @@ export function MyRecipesScreen() {
           text: 'Delete',
           style: 'destructive',
           onPress: () => {
-            const deleted = deleteRecipe(
-              userId,
-              recipe.id,
-            );
+            const handleDelete = async () => {
+              const deleted = deleteRecipe(
+                userId,
+                recipe.id,
+              );
 
-            if (!deleted) {
+              if (!deleted) {
+                Alert.alert(
+                  'Error',
+                  'You cannot delete this recipe.',
+                );
+                return;
+              }
+
+              if (favoriteIds.includes(recipe.id)) {
+                toggleFavorite(userId, recipe.id);
+              }
+
+              try {
+                await deleteStoredPhoto(recipe.image);
+              } catch {
+                Alert.alert(
+                  'Recipe deleted',
+                  'The recipe was deleted, but its stored photo could not be removed.',
+                );
+              }
+            };
+
+            handleDelete().catch(() => {
               Alert.alert(
                 'Error',
-                'You cannot delete this recipe.',
+                'Unable to complete the deletion.',
               );
-              return;
-            }
-
-            if (favoriteIds.includes(recipe.id)) {
-              toggleFavorite(userId, recipe.id);
-            }
-
-            deleteStoredPhoto(recipe.image).catch(
-              () => undefined,
-            );
+            });
           },
         },
       ],
@@ -231,6 +245,10 @@ export function MyRecipesScreen() {
         ]}
       >
         <Pressable
+          accessibilityRole="tab"
+          accessibilityState={{
+            selected: activeTab === 'favorites',
+          }}
           onPress={() => setActiveTab('favorites')}
           style={[
             styles.tab,
@@ -252,6 +270,10 @@ export function MyRecipesScreen() {
         </Pressable>
 
         <Pressable
+          accessibilityRole="tab"
+          accessibilityState={{
+            selected: activeTab === 'created',
+          }}
           onPress={() => setActiveTab('created')}
           style={[
             styles.tab,

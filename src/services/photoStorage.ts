@@ -1,4 +1,5 @@
-﻿import RNFS from 'react-native-fs';
+﻿
+import RNFS from 'react-native-fs';
 
 const PHOTO_DIRECTORY = `${RNFS.DocumentDirectoryPath}/cooknote-photos`;
 
@@ -12,8 +13,7 @@ function getExtension(
     if (mimeExtension) {
       const normalized = mimeExtension
         .toLowerCase()
-        .replace('jpeg', 'jpg')
-        .replace('heic', 'heic');
+        .replace('jpeg', 'jpg');
 
       if (/^[a-z0-9]+$/.test(normalized)) {
         return normalized;
@@ -33,6 +33,10 @@ function normalizeSourcePath(uri: string): string {
   }
 
   return uri;
+}
+
+function isCookNotePhoto(path: string): boolean {
+  return path.startsWith(`${PHOTO_DIRECTORY}/`);
 }
 
 export async function savePhotoToAppStorage(
@@ -72,20 +76,39 @@ export async function deleteStoredPhoto(
   }
 
   const path = normalizeSourcePath(photoUri);
-  const allowedPrefix = `${PHOTO_DIRECTORY}/`;
 
-  // Never delete an image that does not belong to CookNote.
-  if (!path.startsWith(allowedPrefix)) {
+  // Only delete photos owned by CookNote.
+  if (!isCookNotePhoto(path)) {
     return;
   }
 
-  try {
-    const exists = await RNFS.exists(path);
+  const exists = await RNFS.exists(path);
 
-    if (exists) {
-      await RNFS.unlink(path);
-    }
-  } catch {
-    // A missing or inaccessible old photo must not block the app.
+  if (exists) {
+    await RNFS.unlink(path);
+  }
+}
+
+export async function deleteStoredPhotos(
+  photoUris: Array<string | undefined>,
+): Promise<void> {
+  const uniqueUris = [
+    ...new Set(photoUris.filter(
+      (uri): uri is string => Boolean(uri),
+    )),
+  ];
+
+  const results = await Promise.allSettled(
+    uniqueUris.map((uri) => deleteStoredPhoto(uri)),
+  );
+
+  const failedDeletions = results.filter(
+    (result) => result.status === 'rejected',
+  );
+
+  if (failedDeletions.length > 0) {
+    throw new Error(
+      `Could not delete ${failedDeletions.length} stored photo(s).`,
+    );
   }
 }
