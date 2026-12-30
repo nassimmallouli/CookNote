@@ -1,3 +1,4 @@
+
 import {
   StatusBar,
   StyleSheet,
@@ -5,6 +6,7 @@ import {
 } from 'react-native';
 
 import { NavigationContainer } from '@react-navigation/native';
+import BootSplash from 'react-native-bootsplash';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import { RootNavigator } from '@/navigation';
@@ -72,7 +74,11 @@ function AppContent() {
         }
       />
 
-      <NavigationContainer>
+      <NavigationContainer
+        onReady={() => {
+          BootSplash.hide({ fade: true });
+        }}
+      >
         <RootNavigator />
       </NavigationContainer>
     </View>
