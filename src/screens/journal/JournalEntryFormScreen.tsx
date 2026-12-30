@@ -1,4 +1,3 @@
-
 import { useEffect, useMemo, useState } from 'react';
 import {
   ScrollView,
@@ -91,6 +90,8 @@ export function JournalEntryFormScreen({
   const { theme } = useTheme();
 
   const entryId = route.params?.entryId;
+  const scannedRecipeId = route.params?.scannedRecipeId;
+
   const isEditing = Boolean(entryId);
 
   const userId = useAuthStore(
@@ -164,6 +165,43 @@ export function JournalEntryFormScreen({
     setComment(existingEntry.comment);
     setPhotoUri(existingEntry.photoUri);
   }, [existingEntry]);
+
+  useEffect(() => {
+    if (!scannedRecipeId) {
+      return;
+    }
+
+    // Wait until built-in recipes finish loading.
+    if (
+      recipesStatus === 'idle' ||
+      recipesStatus === 'loading'
+    ) {
+      return;
+    }
+
+    const matchingRecipe = allRecipes.find(
+      (recipe) => recipe.id === scannedRecipeId,
+    );
+
+    if (matchingRecipe) {
+      setSelectedRecipeId(matchingRecipe.id);
+      setValidationError(null);
+    } else {
+      setValidationError(
+        'No recipe was found for this QR code. Please select a recipe manually.',
+      );
+    }
+
+    // Clear the parameter so the same scan is not processed again.
+    navigation.setParams({
+      scannedRecipeId: undefined,
+    });
+  }, [
+    allRecipes,
+    navigation,
+    recipesStatus,
+    scannedRecipeId,
+  ]);
 
   const selectedRecipe = allRecipes.find(
     (recipe) => recipe.id === selectedRecipeId,
@@ -254,6 +292,19 @@ export function JournalEntryFormScreen({
       <AppText color={theme.colors.textSecondary}>
         Select the recipe you prepared.
       </AppText>
+
+      <AppButton
+        title="Scan recipe QR code"
+        variant="outline"
+        onPress={() => {
+          setValidationError(null);
+
+          navigation.navigate(
+            'QRScanner',
+            entryId ? { entryId } : undefined,
+          );
+        }}
+      />
 
       {recipesStatus === 'loading' && recipes.length === 0 ? (
         <AppText color={theme.colors.textSecondary}>

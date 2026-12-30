@@ -27,7 +27,10 @@ export type RootStackParamList = {
 
   JournalEntryForm: {
     entryId?: string;
+    scannedRecipeId?: string;
   } | undefined;
 
-  QRScanner: undefined;
+  QRScanner: {
+    entryId?: string;
+  } | undefined;
 };

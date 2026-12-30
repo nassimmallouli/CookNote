@@ -1,13 +1,14 @@
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 
 import { JournalEntryFormScreen } from '@/screens/journal/JournalEntryFormScreen';
+import { QRScannerScreen } from '@/screens/qr/QRScannerScreen';
 import { RecipeFormScreen } from '@/screens/my-recipes/RecipeFormScreen';
 import { RecipeDetailsScreen } from '@/screens/recipes/RecipeDetailsScreen';
+
 import { useAuthStore } from '@/store/authStore';
 
 import { AuthNavigator } from './AuthNavigator';
 import { MainTabNavigator } from './MainTabNavigator';
-import { QRScannerScreen } from './PlaceholderScreens';
 
 import type { RootStackParamList } from './types';
 
