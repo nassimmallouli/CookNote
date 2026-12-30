@@ -2,6 +2,7 @@
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 
 import { DiscoverScreen } from '@/screens/discover/DiscoverScreen';
+import { FavoritesScreen } from '@/screens/favorites/FavoritesScreen';
 import { JournalScreen } from '@/screens/journal/JournalScreen';
 import { MyRecipesScreen } from '@/screens/my-recipes/MyRecipesScreen';
 import { ProfileScreen } from '@/screens/profile/ProfileScreen';
@@ -44,6 +45,15 @@ export function MainTabNavigator() {
         options={{
           title: 'Discover',
           tabBarLabel: 'Discover',
+        }}
+      />
+
+      <Tab.Screen
+        name="Favorites"
+        component={FavoritesScreen}
+        options={{
+          title: 'My Favorites',
+          tabBarLabel: 'Favorites',
         }}
       />
 
